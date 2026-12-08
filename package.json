@@ -1,0 +1,14 @@
+{
+  "name": "message-board",
+  "version": "0.1.0",
+  "private": true,
+  "description": "簡單的匿名留言板雛形",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

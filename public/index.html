@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <title>留一則話｜匿名留言板</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="留一則話，回到首頁"><span class="brand-mark">✳</span> 留一則話</a>
+        <span class="header-note"><span class="live-dot"></span> 一個匿名的小角落</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AN OPEN SPACE FOR THOUGHTS</div>
+          <h1 id="page-title">有些話，<br /><em>留在這裡就好。</em></h1>
+          <p>分享一個念頭、一句鼓勵，或今天想說的話。<br class="desktop-break" />不用署名，大家都能看見。</p>
+          <span class="hero-spark" aria-hidden="true">✳</span>
+        </section>
+
+        <section class="board" aria-label="匿名留言板">
+          <div class="compose-card">
+            <div class="card-heading">
+              <div>
+                <span class="section-index">01 / WRITE A NOTE</span>
+                <h2>寫下你的留言</h2>
+              </div>
+              <span class="anonymous-badge">匿名發表</span>
+            </div>
+            <form id="message-form">
+              <label class="sr-only" for="message-content">留言內容</label>
+              <textarea id="message-content" name="content" maxlength="500" placeholder="今天有什麼想說的呢？" rows="5" required></textarea>
+              <div class="compose-footer">
+                <span class="character-count"><span id="character-count">0</span> / 500 字</span>
+                <button id="submit-button" type="submit">送出留言 <span aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="messages-section">
+            <div class="messages-heading">
+              <div>
+                <span class="section-index">02 / THE WALL</span>
+                <h2>大家的留言 <span id="message-total" class="total-count">0</span></h2>
+              </div>
+              <span class="sort-label">最新留言在前</span>
+            </div>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <div id="message-list" class="message-list" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>留一則話 ✳</span><span>每一句話，都有它的位置。</span></footer>
+    </div>
+  </body>
+</html>
