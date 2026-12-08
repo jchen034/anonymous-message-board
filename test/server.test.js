@@ -6,6 +6,7 @@ const path = require('node:path');
 
 const testDir = fs.mkdtempSync(path.join(os.tmpdir(), 'message-board-test-'));
 process.env.DATA_FILE = path.join(testDir, 'messages.json');
+process.env.ADMIN_PASSWORD = 'test-password-very-long';
 const { createServer } = require('../server');
 
 test('匿名留言送出後可由其他請求讀取，內容會保存在資料檔', async (context) => {
@@ -39,4 +40,41 @@ test('匿名留言送出後可由其他請求讀取，內容會保存在資料�
   assert.equal(data.total, 1);
   assert.equal(data.messages[0].content, '大家好！');
   assert.equal(JSON.parse(fs.readFileSync(process.env.DATA_FILE, 'utf8'))[0].content, '大家好！');
+
+  const id = data.messages[0].id;
+  assert.equal((await fetch(`${base}/api/admin/messages`)).status, 401);
+  assert.equal((await fetch(`${base}/api/admin/messages/${id}`, {
+    method: 'DELETE', headers: { Origin: base },
+  })).status, 401);
+
+  const wrongLogin = await fetch(`${base}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: base },
+    body: JSON.stringify({ password: 'wrong-password' }),
+  });
+  assert.equal(wrongLogin.status, 401);
+
+  const login = await fetch(`${base}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: base },
+    body: JSON.stringify({ password: process.env.ADMIN_PASSWORD }),
+  });
+  assert.equal(login.status, 200);
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  assert.match(login.headers.get('set-cookie'), /HttpOnly/);
+
+  const adminMessages = await (await fetch(`${base}/api/admin/messages`, {
+    headers: { Cookie: cookie },
+  })).json();
+  assert.equal(adminMessages.messages[0].id, id);
+  assert.equal((await fetch(`${base}/api/admin/messages/${id}`, {
+    method: 'DELETE', headers: { Cookie: cookie, Origin: 'https://another-site.example' },
+  })).status, 403);
+
+  const deleted = await fetch(`${base}/api/admin/messages/${id}`, {
+    method: 'DELETE', headers: { Cookie: cookie, Origin: base },
+  });
+  assert.equal(deleted.status, 200);
+  assert.deepEqual(await (await fetch(`${base}/api/messages`)).json(), { messages: [], total: 0 });
+  assert.deepEqual(JSON.parse(fs.readFileSync(process.env.DATA_FILE, 'utf8')), []);
 });

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>管理留言｜留一則話</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/"><span class="brand-mark">✳</span> 留一則話</a>
+        <span class="header-note">管理員介面</span>
+      </header>
+
+      <main class="admin-main">
+        <div class="admin-title-row">
+          <div>
+            <span class="section-index">MESSAGE MANAGEMENT</span>
+            <h1>管理留言</h1>
+            <p>登入後可以查看所有留言，並刪除不適合的內容。</p>
+          </div>
+          <a class="back-link" href="/">↗ 返回留言板</a>
+        </div>
+
+        <section id="login-panel" class="compose-card admin-login" hidden>
+          <h2>管理員登入</h2>
+          <form id="login-form">
+            <label for="admin-password">管理密碼</label>
+            <input id="admin-password" type="password" autocomplete="current-password" required />
+            <button type="submit">登入管理頁</button>
+          </form>
+        </section>
+
+        <section id="admin-panel" hidden>
+          <div class="admin-toolbar">
+            <h2>所有留言 <span id="admin-total" class="total-count">0</span></h2>
+            <button id="logout-button" class="text-button" type="button">登出</button>
+          </div>
+          <div id="admin-list" class="message-list"></div>
+        </section>
+        <p id="admin-status" class="status" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+  </body>
+</html>
